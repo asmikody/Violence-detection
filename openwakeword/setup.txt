@@ -1,0 +1,24 @@
+# Install OpenWakeWord
+pip3 install openwakeword
+
+# Install audio handling
+pip3 install pyaudio
+
+# Install ONNX Runtime (CPU version for Jetson)
+# For CPU:
+pip3 install onnxruntime
+
+# OR for GPU acceleration (if you want to use GPU):
+# pip3 install onnxruntime-gpu
+
+# Install additional dependencies
+pip3 install numpy scipy tqdm
+
+# Test if OpenWakeWord is installed correctly
+python3 -c "import openwakeword; print('OpenWakeWord version:', openwakeword.__version__)"
+
+# Test PyAudio
+python3 -c "import pyaudio; p = pyaudio.PyAudio(); print('PyAudio devices:', p.get_device_count()); p.terminate()"
+
+# Check audio devices
+arecord -l
